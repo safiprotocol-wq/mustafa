@@ -1,0 +1,829 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AL MUNTAQIM VIP</title>
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        :root {
+            --primary-neon: #00ffcc;
+            --secondary-neon: #ff0055;
+            --btn-green: #00e676;
+            --btn-red: #ff1744;
+            --card-bg: rgba(13, 14, 21, 0.8);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: url('https://i.ibb.co/JFs0QNHZ/image.jpg')
+                no-repeat center center fixed;
+            background-size: cover;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            color: #ffffff;
+        }
+
+        .glass-card {
+            background: var(--card-bg);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(0, 255, 204, 0.3);
+            border-radius: 20px;
+            padding: 30px 20px;
+            width: 100%;
+            max-width: 420px;
+            text-align: center;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.8);
+            animation: cardEntrance 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        .animated-title {
+            font-size: 2.2rem;
+            font-weight: 800;
+            background: linear-gradient(
+                90deg,
+                #00ffcc,
+                #ff0055,
+                #00e676,
+                #ffea00,
+                #00ffcc
+            );
+            background-size: 300%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: gradientColor 4s infinite linear;
+            margin-bottom: 10px;
+        }
+
+        .animated-subtitle {
+            font-size: 0.95rem;
+            margin-bottom: 20px;
+            animation: pulseFade 2.5s infinite ease-in-out;
+        }
+
+        .input-group {
+            margin-bottom: 20px;
+        }
+
+        input[type="password"] {
+            width: 100%;
+            padding: 14px;
+            background: rgba(0, 0, 0, 0.6);
+            border: 1px solid var(--primary-neon);
+            border-radius: 10px;
+            color: #fff;
+            font-size: 1rem;
+            outline: none;
+            text-align: center;
+            transition: 0.3s;
+        }
+
+        input[type="password"]:focus {
+            border-color: var(--secondary-neon);
+            box-shadow: 0 0 12px rgba(255, 0, 85, 0.5);
+        }
+
+        .login-btn {
+            width: 100%;
+            padding: 12px;
+            background: transparent;
+            color: #fff;
+            border: 1px solid var(--primary-neon);
+            border-radius: 10px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .login-btn:hover {
+            background: var(--primary-neon);
+            color: #000;
+            box-shadow: 0 0 15px var(--primary-neon);
+        }
+
+        .download-section {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
+        .download-btn {
+            width: 100%;
+            padding: 14px;
+            background-color: var(--btn-green);
+            color: #000;
+            border: none;
+            border-radius: 10px;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .download-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 0 15px rgba(0, 230, 118, 0.7);
+        }
+
+        .download-btn span {
+            animation: textBounce 2s infinite ease-in-out;
+            display: inline-block;
+        }
+
+        .download-btn.clicked {
+            background-color: var(--btn-red) !important;
+            color: #fff;
+        }
+
+        /* ==============================
+           قسم الجدار الناري
+        ============================== */
+
+        .firewall-section {
+            margin-top: 5px;
+            margin-bottom: 20px;
+            padding-top: 15px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .firewall-title {
+            font-size: 1rem;
+            font-weight: bold;
+            margin-bottom: 12px;
+
+            background: linear-gradient(
+                90deg,
+                #00ffcc,
+                #00e676,
+                #ffea00,
+                #ff0055,
+                #00ffcc
+            );
+
+            background-size: 300%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: gradientColor 4s infinite linear;
+        }
+
+        .firewall-btn {
+            width: 100%;
+            padding: 14px;
+            margin-bottom: 12px;
+
+            border: 1px solid #00ffcc;
+            border-radius: 10px;
+
+            background: rgba(0, 255, 204, 0.08);
+            color: #fff;
+
+            font-size: 1rem;
+            font-weight: bold;
+
+            cursor: pointer;
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+
+            transition: all 0.3s ease;
+
+            box-shadow:
+                0 0 5px rgba(0, 255, 204, 0.25);
+        }
+
+        .firewall-btn:hover {
+            transform: translateY(-2px);
+            background: rgba(0, 255, 204, 0.2);
+            box-shadow:
+                0 0 10px #00ffcc,
+                0 0 20px rgba(0, 255, 204, 0.3);
+        }
+
+        .firewall-btn.clicked {
+            background: #ff1744 !important;
+            border-color: #ff1744;
+            color: #fff;
+            box-shadow: 0 0 15px #ff1744;
+        }
+
+        .firewall-btn i {
+            animation: iconPulse 2s infinite ease-in-out;
+        }
+
+        /* ==============================
+           التحذير المتحرك
+        ============================== */
+
+        .warning-box {
+            margin: 5px 0 20px;
+            padding: 12px;
+
+            border-radius: 12px;
+            border: 1px solid rgba(255, 234, 0, 0.5);
+
+            background: rgba(0, 0, 0, 0.35);
+
+            animation: warningGlow 3s infinite ease-in-out;
+        }
+
+        .warning-text {
+            font-size: 0.88rem;
+            line-height: 1.7;
+            font-weight: bold;
+
+            background: linear-gradient(
+                90deg,
+                #00ffcc,
+                #00e676,
+                #ffea00,
+                #ff0055,
+                #00ffcc
+            );
+
+            background-size: 300%;
+
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+
+            animation:
+                gradientColor 4s infinite linear,
+                warningPulse 2.5s infinite ease-in-out;
+        }
+
+        .developer-name {
+            display: block;
+            margin-top: 5px;
+
+            font-size: 0.95rem;
+
+            background: linear-gradient(
+                90deg,
+                #ff0055,
+                #ffea00,
+                #00ffcc,
+                #00e676
+            );
+
+            background-size: 300%;
+
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+
+            animation: gradientColor 3s infinite linear;
+        }
+
+        .telegram-section {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding-top: 15px;
+        }
+
+        .tg-card {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+
+            background: rgba(0, 136, 204, 0.2);
+            border: 1px solid #0088cc;
+
+            padding: 10px;
+            border-radius: 10px;
+
+            text-decoration: none;
+            color: #fff;
+            font-weight: bold;
+
+            transition: 0.3s;
+        }
+
+        .tg-card span {
+            animation: tgTextGlow 3s infinite ease-in-out;
+        }
+
+        .tg-card:hover {
+            background: rgba(0, 136, 204, 0.4);
+            transform: translateY(-2px);
+            box-shadow: 0 0 12px rgba(0, 136, 204, 0.5);
+        }
+
+        .quote {
+            margin-top: 18px;
+            font-size: 1.05rem;
+            font-weight: bold;
+            animation: textGlowFade 3s infinite ease-in-out;
+        }
+
+        .error-text {
+            color: var(--secondary-neon);
+            font-size: 0.85rem;
+            margin-top: 10px;
+            animation: errorShake 0.4s ease-in-out;
+        }
+
+        /* ==============================
+           Animations
+        ============================== */
+
+        @keyframes cardEntrance {
+            from {
+                opacity: 0;
+                transform: scale(0.9) translateY(-20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: scale(1) translateY(0);
+            }
+        }
+
+        @keyframes gradientColor {
+            0% {
+                background-position: 0% 50%;
+            }
+
+            50% {
+                background-position: 100% 50%;
+            }
+
+            100% {
+                background-position: 0% 50%;
+            }
+        }
+
+        @keyframes pulseFade {
+            0%, 100% {
+                opacity: 1;
+                color: #a0a5c0;
+            }
+
+            50% {
+                opacity: 0.3;
+                color: #00ffcc;
+            }
+        }
+
+        @keyframes textBounce {
+            0%, 100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-2px);
+            }
+        }
+
+        @keyframes iconPulse {
+            0%, 100% {
+                transform: scale(1);
+            }
+
+            50% {
+                transform: scale(1.15);
+            }
+        }
+
+        @keyframes tgTextGlow {
+            0%, 100% {
+                opacity: 1;
+                text-shadow: 0 0 5px #0088cc;
+            }
+
+            50% {
+                opacity: 0.6;
+                text-shadow: 0 0 15px #00ffcc;
+            }
+        }
+
+        @keyframes warningGlow {
+            0%, 100% {
+                box-shadow: 0 0 5px rgba(0, 255, 204, 0.15);
+                transform: scale(1);
+            }
+
+            50% {
+                box-shadow:
+                    0 0 12px rgba(255, 234, 0, 0.35),
+                    0 0 20px rgba(255, 0, 85, 0.15);
+                transform: scale(1.01);
+            }
+        }
+
+        @keyframes warningPulse {
+            0%, 100% {
+                opacity: 1;
+            }
+
+            50% {
+                opacity: 0.65;
+            }
+        }
+
+        @keyframes textGlowFade {
+            0% {
+                opacity: 1;
+                color: #00ffcc;
+                text-shadow: 0 0 8px #00ffcc;
+            }
+
+            33% {
+                opacity: 0.4;
+                color: #ff0055;
+                text-shadow: 0 0 2px #ff0055;
+            }
+
+            66% {
+                opacity: 1;
+                color: #ffea00;
+                text-shadow: 0 0 8px #ffea00;
+            }
+
+            100% {
+                opacity: 0.3;
+                color: #00ffcc;
+                text-shadow: 0 0 2px #00ffcc;
+            }
+        }
+
+        @keyframes errorShake {
+            0%, 100% {
+                transform: translateX(0);
+            }
+
+            25% {
+                transform: translateX(-5px);
+            }
+
+            75% {
+                transform: translateX(5px);
+            }
+        }
+
+        /* دعم الشاشات الصغيرة */
+        @media (max-width: 360px) {
+            .glass-card {
+                padding: 25px 15px;
+            }
+
+            .animated-title {
+                font-size: 1.8rem;
+            }
+
+            .download-btn,
+            .firewall-btn {
+                font-size: 0.9rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ==============================
+         واجهة تسجيل الدخول
+    ============================== -->
+
+    <div id="login-screen" class="glass-card">
+
+        <h1 class="animated-title">
+            AL MUNTAQIM VIP
+        </h1>
+
+        <p class="animated-subtitle">
+            أدخل كلمة المرور للدخول
+        </p>
+
+        <div class="input-group">
+            <input
+                type="password"
+                id="password-input"
+                placeholder="كلمة المرور..."
+            >
+        </div>
+
+        <button id="login-btn" class="login-btn">
+            <span>تسجيل الدخول</span>
+        </button>
+
+        <p id="error-msg" class="error-text"></p>
+
+    </div>
+
+
+    <!-- ==============================
+         الواجهة الرئيسية
+    ============================== -->
+
+    <div id="main-screen" class="glass-card hidden">
+
+        <h1 class="animated-title">
+            AL MUNTAQIM VIP
+        </h1>
+
+        <p class="animated-subtitle">
+            مركز تحميل الملفات المباشر
+        </p>
+
+
+        <!-- ==============================
+             أزرار الملفات
+        ============================== -->
+
+        <div class="download-section">
+
+            <button
+                class="download-btn"
+                onclick="handleDownload(this, 0)"
+            >
+                <i class="fas fa-download"></i>
+                <span>📥 تحميل ملف كشف فقط</span>
+            </button>
+
+            <button
+                class="download-btn"
+                onclick="handleDownload(this, 1)"
+            >
+                <i class="fas fa-download"></i>
+                <span>📥 تحميل الملف ايم بوت فقط</span>
+            </button>
+
+            <button
+                class="download-btn"
+                onclick="handleDownload(this, 2)"
+            >
+                <i class="fas fa-download"></i>
+                <span>📥 تحميل الملف تفعيلات وحشيه خطر</span>
+            </button>
+
+        </div>
+
+
+        <!-- ==============================
+             قسم الجدار الناري
+        ============================== -->
+
+        <div class="firewall-section">
+
+            <div class="firewall-title">
+                🛡️ أدوات الحماية والجدار الناري
+            </div>
+
+            <button
+                class="firewall-btn"
+                onclick="handleFirewallDownload(this, 0)"
+            >
+                <i class="fas fa-shield-halved"></i>
+                <span>🛡️ تحميل فلتر جدار ناري</span>
+            </button>
+
+            <button
+                class="firewall-btn"
+                onclick="handleFirewallDownload(this, 1)"
+            >
+                <i class="fas fa-fire-flame-curved"></i>
+                <span>🔥 تحميل تطبيق جدار ناري</span>
+            </button>
+
+        </div>
+
+
+        <!-- ==============================
+             رسالة المسؤولية
+        ============================== -->
+
+        <div class="warning-box">
+
+            <div class="warning-text">
+                ⚠️ حسابك مسؤوليتك، لسنا مسؤولين عن تصرفاتك داخل اللعبة
+            </div>
+
+            <span class="developer-name">
+                تحياتي لكم ❤️ المطور صافي | AL MUNTAQIM
+            </span>
+
+        </div>
+
+
+        <!-- ==============================
+             Telegram
+        ============================== -->
+
+        <div class="telegram-section">
+
+            <a
+                href="https://t.me/F35N1"
+                class="tg-card"
+            >
+                <i class="fab fa-telegram-plane"></i>
+                <span>قناة المطور</span>
+            </a>
+
+            <a
+                href="https://t.me/XO_56RB"
+                class="tg-card"
+            >
+                <i class="fab fa-telegram-plane"></i>
+                <span>التواصل مع المطور</span>
+            </a>
+
+        </div>
+
+
+        <!-- العبارة الأصلية -->
+
+        <div class="quote">
+            (الإرادة تصنع المستحيل)
+        </div>
+
+    </div>
+
+
+    <script>
+
+        /* ==============================
+           كلمة المرور
+        ============================== */
+
+        const CORRECT_PASSWORD = "AL MUNTAQIM";
+
+
+        /* ==============================
+           روابط الملفات
+        ============================== */
+
+        const DOWNLOAD_LINKS = [
+
+            "https://www.mediafire.com/file/cknf5s20hziqurj/game_patch_4.5.0.21338.pak/file",
+
+            "https://www.mediafire.com/file/cknf5s20hziqurj/game_patch_4.5.0.21338.pak/file",
+
+            "https://www.mediafire.com/file/cknf5s20hziqurj/game_patch_4.5.0.21338.pak/file"
+
+        ];
+
+
+        /* ==============================
+           روابط أدوات الجدار الناري
+           
+           ضع روابطك هنا
+        ============================== */
+
+        const FIREWALL_LINKS = [
+
+            "ضع_رابط_فلتر_الجدار_الناري_هنا",
+
+            "ضع_رابط_تطبيق_الجدار_الناري_هنا"
+
+        ];
+
+
+        /* ==============================
+           عناصر الواجهة
+        ============================== */
+
+        const loginBtn =
+            document.getElementById("login-btn");
+
+        const passwordInput =
+            document.getElementById("password-input");
+
+        const errorMsg =
+            document.getElementById("error-msg");
+
+        const loginScreen =
+            document.getElementById("login-screen");
+
+        const mainScreen =
+            document.getElementById("main-screen");
+
+
+        /* ==============================
+           تسجيل الدخول
+        ============================== */
+
+        loginBtn.addEventListener("click", () => {
+
+            if (
+                passwordInput.value.trim()
+                === CORRECT_PASSWORD
+            ) {
+
+                loginScreen.classList.add("hidden");
+
+                mainScreen.classList.remove("hidden");
+
+            } else {
+
+                errorMsg.textContent =
+                    "كلمة المرور غير صحيحة!";
+
+            }
+
+        });
+
+
+        /* ==============================
+           Enter لتسجيل الدخول
+        ============================== */
+
+        passwordInput.addEventListener("keydown", (event) => {
+
+            if (event.key === "Enter") {
+                loginBtn.click();
+            }
+
+        });
+
+
+        /* ==============================
+           تحميل الملفات
+        ============================== */
+
+        function handleDownload(btnElement, index) {
+
+            btnElement.classList.add("clicked");
+
+            const url =
+                DOWNLOAD_LINKS[index];
+
+            if (
+                url &&
+                url.startsWith("http")
+            ) {
+
+                window.location.href = url;
+
+            } else {
+
+                alert(
+                    "يرجى تحديد رابط الملف داخل الكود أولاً!"
+                );
+
+            }
+
+        }
+
+
+        /* ==============================
+           تحميل أدوات الجدار الناري
+        ============================== */
+
+        function handleFirewallDownload(
+            btnElement,
+            index
+        ) {
+
+            btnElement.classList.add("clicked");
+
+            const url =
+                FIREWALL_LINKS[index];
+
+            if (
+                url &&
+                url.startsWith("http")
+            ) {
+
+                window.location.href = url;
+
+            } else {
+
+                alert(
+                    "يرجى وضع رابط أداة الجدار الناري داخل FIREWALL_LINKS أولاً!"
+                );
+
+            }
+
+        }
+
+    </script>
+
+</body>
+</html>
